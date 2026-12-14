@@ -6,6 +6,14 @@ Cinderloom is a game engine project built from the ground up. Its first goal is 
 
 The engine is in its initial setup. Build and run instructions will follow once the first prototype is in place.
 
+## Planning
+
+- [Engine architecture research and options](docs/engine-research.md)
+- [Proposed architecture and milestone acceptance criteria](docs/architecture.md)
+- [Debugging and regression playbook](docs/debugging.md)
+- [Architecture decision records](docs/decisions/README.md)
+- [Working agreements for coding agents and contributors](AGENTS.md)
+
 ## First milestones
 
 1. Open a window and run a game loop that handles input, updates game state, and renders each frame.
