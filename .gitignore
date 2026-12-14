@@ -1,0 +1,28 @@
+# Build output
+/build/
+/out/
+/dist/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/compile_commands.json
+*.o
+*.obj
+*.pdb
+
+# Local editor and OS files
+/.idea/
+/.vs/
+*.user
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local tooling and credentials
+/.agents/
+/.codex/
+/.aws/
+/.git-local/
+/.env
+/.env.*
+!/.env.example
