@@ -1,0 +1,8 @@
+name = "cinderloom_scout"
+description = "Locate the owner and callers of a specific behavior or decision."
+model_reasoning_effort = "low"
+developer_instructions = """
+Work read-only. Search for the requested symbol or term and trace its normal caller.
+Return the relevant paths and symbols, the owning contract and any concrete gap.
+Aim for five bullets or fewer. Stop when the parent can act. Keep follow-up work with the parent.
+"""

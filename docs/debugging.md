@@ -1,6 +1,6 @@
 # Debugging and learning from failures
 
-This playbook starts with Cinderloom's window, sprite and collision demo. Build and test commands will be recorded after the toolchain spike.
+Record the mode, simulation space, camera and viewport alongside the fixture. The [architecture](architecture.md) defines the plane mapping. Build and test commands will be recorded after the toolchain spike.
 
 ## Investigate a bug
 
@@ -19,6 +19,10 @@ This playbook starts with Cinderloom's window, sprite and collision demo. Build 
 | Movement changes with frame rate or hitches | Elapsed time, accumulator, ticks executed and discarded backlog | Feed different frame partitions with the same simulated tick count. Test the backlog cap independently. |
 | Weird collision or tunneling | Previous and proposed positions, bounds, velocity and first offending tick | Test separated, touching and overlapping bounds, corners, reset at a boundary and a large movement step. |
 | Missing sprite or wrong position | Asset load result, logical coordinates, draw data and a screenshot | Try a known-good texture and draw command. Check clipping, camera, scale, texture lifetime and render order at the first discrepancy. |
+| Different 2D and 2.5D outcomes | Initial fixture, tick actions and first differing position, contact or objective | Replay identical actions through each view. Compare the simulation before extraction, then check whether drawing changed it. |
+| Offset pointer after resize | Window and drawable sizes, viewport, projection, ray and plane hit | Round-trip a known anchor at two display scales. Reject clicks in the margins and parallel rays. |
+| 3D meshes disappear or overlap incorrectly | Camera, near and far planes, draw order, depth attachment, depth clear and compare operation | Reverse two opaque draws. The nearer surface should still win. Minimize, restore and resize to exercise depth target recreation. |
+| False 3D collision | Box extents on all axes and their coordinate space | Move one body along Z only. Check separation, exact contact and overlap while keeping screen-space overlap. |
 | Crash during startup or shutdown | Error return and stack trace, ownership and destruction order | Force one startup operation to fail after an earlier resource has been created. Use a symbolized build and a sanitizer where available. |
 | Slow frame or recurring stutter | CPU phase timings, GPU capture or presentation wait, recorded workload | Re-run the same release build, reference scene and settings. Compare percentiles and worst frames instead of a single FPS reading. |
 

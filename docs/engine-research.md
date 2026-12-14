@@ -1,8 +1,20 @@
 # Cinderloom engine architecture research
 
-Research snapshot dated 2026-12-12. Cinderloom starts with a window, one controllable sprite and a playable collision demo. The README gives a concrete 2D starting point. The target genre beyond the demo, supported platforms beyond the first one, and dependency preferences remain open.
+Initial research dated 2026-12-12, updated 2026-12-14 for [2D, 2.5D and 3D](decisions/0003-dimensional-scope.md). The genre, supported platforms and dependency preferences remain open.
 
-**Recommendation.** Start with a modular, single-process 2D runtime, a small game-owned world, explicit simulation steps, and a platform/rendering library behind a narrow boundary. Use the first game to discover what genuinely belongs in the engine. If native systems programming is the main learning goal, C++20 with CMake and SDL3's 2D renderer is the strongest candidate for the first prototype. Both choices are proposals.
+**Recommendation.** Build a single modular runtime and test C++20, CMake and SDL3 GPU on Windows. The original sprite-only experiment favored SDL's 2D renderer. With 3D now in scope, proving mesh depth and shader delivery early is worth additional setup. The stack and module design are proposals.
+
+## Which parts should all three modes share?
+
+Godot gives 2D and 3D worlds distinct physics spaces and drawing environments. Its orthographic camera keeps projected size independent of distance. Unreal also exposes a planar constraint on spatial movement. These are precedents for two approaches to plane-based play. [Godot World2D](https://docs.godotengine.org/en/stable/classes/class_world2d.html) · [Godot World3D](https://docs.godotengine.org/en/stable/classes/class_world3d.html) · [Godot Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html) · [Unreal planar movement](https://dev.epicgames.com/documentation/unreal-engine/BlueprintAPI/Components/Movement/Planar/SetPlaneConstraintEnabled)
+
+| Design | Benefit | Cost and deciding experiment |
+|---|---|---|
+| **Shared runtime with planar and spatial simulation** | A 2D game can swap its presentation for 3D while keeping exactly the same contacts and game rules. | Two sets of bounds and queries. Compare 2D and 2.5D tick traces and measure actual duplication when the spatial round exists. |
+| One spatial simulation constrained for planar games | Useful when a game regularly moves between floors or needs spatial contacts while walking on a plane. | Every 2D fixture gains depth conventions and constraints. Prefer it if the first game needs height-aware contacts or frequent transitions between spaces. |
+| Separate complete 2D and 3D engines | Maximum freedom to tune each path independently. | Duplicates input, timing, diagnostics and resource lifetime. Consider only if measured platform or performance requirements make a shared runtime impractical. |
+
+Use one active simulation per body. Let the first 2.5D round expose errors by changing only extraction and camera. If it needs a different collision result for the same planar state, document the missing gameplay dimension and reassess the world model. [Proposed space conversion](architecture.md#space-conversion-and-picking)
 
 ## 1. Architecture options
 
@@ -35,10 +47,12 @@ Revisit option 2 when several demo levels or objects need repeatable hierarchica
 
 | Candidate | Strength for the first demo | Reason to select or change |
 |---|---|---|
-| **C++20 + CMake + SDL3 2D renderer** | An engine-owned loop and state model with platform, input and 2D drawing handled by a library. CMake presets can make build and test commands repeatable. | Recommended for learning native engine architecture. Confirm a clean configure/build on the chosen Windows toolchain and a working accelerated window and textured draw. |
+| **C++20 + CMake + SDL3 GPU** | One platform library and a programmable path for sprite quads, spatial meshes and depth targets. | Preferred experiment. It requires shader tools, a compatible driver and explicit resource setup. Verify both draw paths from a clean checkout. |
 | **C++ + raylib** | Very short path from window to sprite. A good fit when gameplay experiments or feedback speed matter most. | Choose if quick iteration outweighs lower-level platform and renderer exploration. Keep raylib calls at the host/drawing boundary so game tests remain headless. |
 | **Rust + winit/wgpu, or an SDL binding** | Rust makes ownership a visible part of the design. A lower-level GPU route teaches buffers, pipelines and resource lifetimes. | Choose if Rust ownership or GPU programming is a first-class learning goal. Direct GPU work adds setup and debugging before the gameplay path is proven. |
-| **C++ + SDL3 GPU or a native graphics API** | More direct control over shaders, buffers, passes and GPU resource lifetime. | Choose if the first milestone is renderer research or the game requires a feature outside SDL's 2D renderer. Compare one shader and a frame capture before committing. |
+| **C++ + SDL3 2D renderer** | Direct texture drawing for a short isolated sprite experiment. | Cheap to start. A mesh and depth path would still need separate work. Revisit for a deliberately limited 2D prototype. |
+
+SDL GPU describes render passes with depth targets and backend-specific shader formats. Device selection depends on the formats the application can supply. SDL_shadercross provides an offline translation tool. For the experiment, document one working compiler and shader format, load the outputs from a clean build directory and deliberately remove one output to check diagnostics. Shader tooling and build time count toward the cost of this choice. [GPU passes and shaders](https://wiki.libsdl.org/SDL3/CategoryGPU) · [Device creation](https://wiki.libsdl.org/SDL3/SDL_CreateGPUDevice) · [SDL_shadercross](https://github.com/libsdl-org/SDL_shadercross)
 
 SDL documents main-thread requirements for its 2D API and provides a separate GPU API. wgpu describes a cross-platform graphics API over native backends. CMake presets cover configurable local build and test workflows. The choice of versions, acquisition method and toolchain belongs to the first spike. [SDL3 2D rendering](https://wiki.libsdl.org/SDL3/CategoryRender) · [SDL3 GPU API](https://wiki.libsdl.org/SDL3/CategoryGPU) · [raylib](https://www.raylib.com/) · [wgpu project](https://github.com/gfx-rs/wgpu) · [CMake presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html)
 

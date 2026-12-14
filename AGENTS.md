@@ -1,19 +1,18 @@
 # Working on Cinderloom
 
-Cinderloom is a ground-up engine project guided by a small playable game. The repository is in the planning phase. The [README](README.md) defines the first milestones. The [architecture proposal](docs/architecture.md) and [decision records](docs/decisions/README.md) distinguish proposals from accepted decisions.
+Cinderloom is planning a 2D, 2.5D and 3D engine. Read the request, [README](README.md), relevant [decisions](docs/decisions/README.md) and affected files. Use the [architecture](docs/architecture.md) for cross-cutting contracts.
 
-## Plan and work
+## Plan automatically and preserve owner control
 
-- Read the current request, the README, relevant decisions, and the code or docs you will change. Preserve unrelated work and keep edits tied to the requested outcome.
-- For planning work, produce a recommendation with alternatives, assumptions, costs, and the evidence that would change the recommendation. Treat examples and proposed stack choices as proposals until the owner selects them or delegates the decision.
-- For implementation work, use the normal entry point and finish a small end-to-end change. Reuse existing code before introducing abstractions. Make routine reversible choices within scope and report meaningful assumptions.
-- Record decisions that affect public contracts, supported platforms, backend ownership, durable formats, or subsystem boundaries. Update the existing decision or supersede it with a new one. Use the architecture document for cross-cutting invariants.
-- Keep each change reviewable. Report what changed, what was verified with the actual commands and outcomes, and any remaining uncertainty. Preserve the distinction between a passing check and a check that was skipped or blocked.
+- For a small fix, plan inline. For multi-step project work, create or update one [task](docs/plan.md) before editing. State the outcome, scope, dependencies, checks and open decisions. Replan when evidence changes.
+- An explicit request authorizes that scope. Treat planning requests as planning. Work through verification on authorized tasks, making reversible choices independently. Preserve unrelated work. Keep follow-ups proposed until selected or delegated.
+- Ask once at an unresolved scope change, major dependency, public contract, durable format, destructive action or publication. Honor prior authorization. Continue independent work. Record consequential choices and alternatives in the relevant decision record.
+- Finish with actual commands, results, skipped checks and remaining uncertainty. Update task status and evidence. Keep proposals distinct from accepted choices.
 
-## Coordinate changes
+## Use context deliberately
 
-- When several contributors or agents are working, agree on who owns each file or interface and identify dependencies before editing. Share task scope, relevant decisions, expected acceptance evidence and any open questions in the handoff.
-- Review changes that cross engine boundaries through their normal call path. Look for ownership and shutdown order, tick and event ordering, failure handling and coverage of the milestone's acceptance criteria. Record concrete findings with locations and reproduction steps where possible.
+- Default to one agent. Search first, read targeted sections, reuse current evidence and summarize long logs. For authorized delegation, use the [role guide](docs/agent-workflow.md), give each agent one question and assign one writer per file. The primary agent integrates and checks the normal entry point.
+- For every retained research finding, put a **direct Markdown link to the source actually read** beside the claim. Prefer primary sources, include the version or date for changing facts, and distinguish evidence from recommendations. Link local evidence by relative path. Label unverified claims and never invent a citation.
 
 ## Diagnose and learn
 

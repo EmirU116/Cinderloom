@@ -1,14 +1,14 @@
 # 0001 First playable runtime
 
-**Status** Proposed on 2026-12-12
+**Status** Proposed on 2026-12-12 and revised on 2026-12-14
 
 ## Context
 
-Cinderloom's README calls for a window, one controllable sprite and a playable demo with collision. The game and tools will first be exercised on a small set of real scenarios.
+Cinderloom targets [three modes](0003-dimensional-scope.md). The first playable game should expose what stays shared and where depth changes behavior.
 
 ## Proposed choice
 
-Start with a modular 2D runtime, an engine-owned frame loop, a game-owned world, a fixed simulation step and an adapter for platform and rendering. Treat the demo as the first consumer of the engine. Add shared engine capabilities as their contracts become clear through use.
+Start with an engine-owned loop, fixed ticks, game-owned state and one platform and rendering adapter. Use planar simulation for 2D and the first 2.5D demo, spatial simulation for 3D, and read-only extraction for sprites and meshes. Keep the two simulation spaces explicit so depth has an unambiguous owner.
 
 ## Alternatives and consequences
 
@@ -16,4 +16,4 @@ A scene tree prioritizes hierarchy and content authoring. ECS prioritizes compos
 
 ## Verification and reconsideration
 
-Verify a headless fixed sequence of game ticks, a playable round, and a textured sprite through the normal executable. Reopen this decision when level authoring requires repeatable hierarchy, a representative workload demonstrates a storage or scheduling bottleneck, or the project owner selects a different learning objective. [Milestone acceptance criteria](../architecture.md#milestones-and-acceptance)
+Compare the planar replay across 2D and 2.5D, then prove a Z-only displacement changes collision in 3D. Reopen the design if 2.5D gameplay requires height, level authoring requires repeated hierarchies or a profile shows a storage or scheduling bottleneck. [Task acceptance checks](../plan.md)

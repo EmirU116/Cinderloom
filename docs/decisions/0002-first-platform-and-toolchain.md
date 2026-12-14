@@ -1,19 +1,19 @@
 # 0002 First platform and toolchain
 
-**Status** Proposed on 2026-12-12
+**Status** Proposed on 2026-12-12 and revised on 2026-12-14
 
 ## Context
 
-The workspace is on Windows. The first experiment needs a window, input, and a textured draw. The toolchain, dependency policy and eventual platform list are open.
+The [three-mode scope](0003-dimensional-scope.md) makes a depth-tested draw a useful early test. Windows is the initial candidate. The platform list and toolchain remain open.
 
 ## Proposed choice
 
-Try C++20 with a Windows-native compiler, CMake and the SDL3 2D renderer. Keep the engine in charge of the loop, world and rendering input. Choose and pin the library version and acquisition method after verifying the build route.
+Try C++20, CMake and SDL3 GPU. Use a single device to draw a textured sprite and overlapping opaque meshes. Pin the selected library and shader tools and record the acquisition and offline compilation steps. [SDL GPU](https://wiki.libsdl.org/SDL3/CategoryGPU) · [Shader translation](https://github.com/libsdl-org/SDL_shadercross)
 
 ## Alternatives and consequences
 
-raylib reduces initial rendering setup. Rust can make ownership and a different toolchain central to the exercise. SDL3 GPU or a native graphics API gives more control and adds shader and resource setup. The proposed choice has a short path to accelerated drawing while leaving the runtime behind testable C++ interfaces and ordinary data. The prototype will need disciplined resource ownership and at least one reproducible dependency setup. [Stack comparison](../engine-research.md#2-first-stack-options)
+The earlier SDL 2D proposal minimizes sprite setup but leaves the mesh path open. raylib is a fallback if shader tooling dominates the prototype. Rust with wgpu is an alternative if Rust is a learning priority. SDL GPU adds resource, shader and driver setup early, when the cost of changing direction is still low. [Stack comparison](../engine-research.md#2-first-stack-options)
 
 ## Verification and reconsideration
 
-Run a clean configure and build on the selected compiler, open a window, present a frame, draw a texture and close cleanly. Record actual tool versions, dependency source, license and build steps when known. Reconsider if this stack fails the first Windows target or if the owner prioritizes another language, platform or renderer learning goal.
+Verify clean setup, both draws, reversed mesh submission order, resize, a missing shader and controlled shutdown. Record actual tools, driver, shader format, dependency sources, licenses and commands. Reconsider if the test machine lacks support or shader distribution prevents a repeatable build. [First experiment](../plan.md#t01-first-graphics-experiment)
